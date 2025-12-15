@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<title>Чат с {{ contact }}</title>
+
+  <!-- КНОПКА НА ГЛАВНУЮ -->
+<div style="margin-bottom: 10px;">
+    <a href="/" style="text-decoration: none;">
+        <button style="padding: 5px 15px; background: #4CAF50; color: white; border: none; border-radius: 3px; cursor: pointer;">
+            ← На главную
+        </button>
+    </a>
+</div>
+
+
+</head>
+<body>
+<h1>Чат с {{ contact }}</h1>
+<div style="border:1px solid #ccc; padding:10px; height:300px; overflow-y:auto;">
+  {% for sender, message in chat_messages %}
+    <p><strong>{{ sender }}:</strong> {{ message }}</p>
+  {% endfor %}
+</div>
+<form method="post" style="margin-top:10px;">
+  <input type="text" name="message" placeholder="Введите сообщение" required style="width:70%;" />
+  <button type="submit">Отправить</button>
+</form>
+</body>
+</html>

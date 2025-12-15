@@ -1,0 +1,135 @@
+<!-- profile/edit.html -->
+{% extends "base.html" %}
+
+{% block title %}Редактировать профиль - Birthday Messenger{% endblock %}
+
+{% block content %}
+<div class="edit-container">
+    <h1>✏️ Редактировать профиль</h1>
+
+    <form method="post" enctype="multipart/form-data" class="edit-form">
+        <div class="form-section">
+            <h2>Основная информация</h2>
+
+            <div class="form-group">
+                <label>👤 Имя для отображения</label>
+                <input type="text" name="name" value="{{ user.name or user.username }}"
+                       placeholder="Как к вам обращаться?">
+            </div>
+
+            <div class="form-group">
+                <label>📧 Email</label>
+                <input type="email" name="email" value="{{ user.email }}" required>
+            </div>
+
+            <div class="form-group">
+                <label>🎂 Дата рождения</label>
+                <input type="date" name="birthday" value="{{ user.birthday or '' }}">
+                <small>Укажите, чтобы друзья могли вас поздравить!</small>
+            </div>
+
+            <div class="form-group">
+                <label>📝 Обо мне</label>
+                <textarea name="about" rows="4" placeholder="Расскажите о себе, своих увлечениях...">{{ user.about or '' }}</textarea>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h2>🔒 Безопасность</h2>
+
+            <div class="form-group">
+                <label>Старый пароль</label>
+                <input type="password" name="old_password" placeholder="Только для смены пароля">
+            </div>
+
+            <div class="form-group">
+                <label>Новый пароль</label>
+                <input type="password" name="new_password" placeholder="Новый пароль">
+            </div>
+
+            <div class="form-group">
+                <label>Подтверждение пароля</label>
+                <input type="password" name="new_password2" placeholder="Повторите новый пароль">
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-save">💾 Сохранить изменения</button>
+            <a href="{{ url_for('profile') }}" class="btn-cancel">❌ Отмена</a>
+        </div>
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            <div class="flash-messages">
+                {% for message in messages %}
+                    <div class="flash-message">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+</div>
+
+<style>
+.edit-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+.form-section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+}
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+.form-actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+.btn-save {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+.btn-cancel {
+    background: #f44336;
+    color: white;
+    padding: 12px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+.flash-messages {
+    margin-top: 20px;
+}
+.flash-message {
+    background: #e3f2fd;
+    padding: 15px;
+    border-radius: 5px;
+    margin: 10px 0;
+    border-left: 4px solid #2196F3;
+}
+</style>
+{% endblock %}
